@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>App Gimnasio Pro</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#ff4d4d">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="https://sdk.scdn.co/spotify-player.js"></script>
+</head>
+<body class="theme-default">
+
+  <header>
+    <h1>App Gimnasio Pro</h1>
+    <select id="themeSelector">
+      <option value="theme-default">Predeterminado</option>
+      <option value="theme-dark">Oscuro</option>
+      <option value="theme-light">Claro</option>
+      <option value="theme-fitness">Fitness</option>
+    </select>
+  </header>
+
+  <!-- Login Google -->
+  <section id="login">
+    <div id="g_id_onload"
+         data-client_id="TU_GOOGLE_CLIENT_ID"
+         data-callback="handleGoogleSignIn">
+    </div>
+    <div class="g_id_signin" data-type="standard"></div>
+    <button onclick="connectSpotify()">Conectar Spotify</button>
+  </section>
+
+  <!-- Perfil -->
+  <section id="profile" style="display:none;">
+    <h2>Perfil</h2>
+    <label>Edad: <input type="number" id="age"></label>
+    <label>Peso (kg): <input type="number" id="weight"></label>
+    <label>Altura (cm): <input type="number" id="height"></label>
+    <button onclick="calculateBMI()">Calcular IMC</button>
+    <p id="bmiResult"></p>
+  </section>
+
+  <!-- Temporizador -->
+  <section id="timerSection" style="display:none;">
+    <h2>Temporizador</h2>
+    <input type="number" id="exerciseTime" placeholder="Duración (segundos)">
+    <button onclick="startTimer()">Iniciar</button>
+    <h3 id="timerDisplay">0</h3>
+  </section>
+
+  <!-- Rutinas -->
+  <section id="routineSection" style="display:none;">
+    <h2>Creador de Rutinas</h2>
+    <input type="text" id="exerciseName" placeholder="Nombre del ejercicio">
+    <input type="number" id="exerciseDuration" placeholder="Duración (segundos)">
+    <button onclick="addExercise()">Añadir ejercicio</button>
+    <ul id="routineList"></ul>
+    <button onclick="startRoutine()">Iniciar Rutina</button>
+    <button onclick="saveRoutine()">Guardar Rutina</button>
+    <button onclick="loadRoutine()">Cargar Rutina</button>
+  </section>
+
+  <!-- Historial de calorías -->
+  <section id="caloriesHistory" style="display:none;"></section>
+
+  <!-- Spotify -->
+  <div id="spotifyControls" style="display:none;">
+    <button onclick="playPauseSpotify()">Play/Pause</button>
+    <button onclick="nextTrackSpotify()">Siguiente</button>
+    <button onclick="previousTrackSpotify()">Anterior</button>
+  </div>
+
+  <audio id="beep" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+  <script src="themes.pt"></script>
+  <script src="script.js"></script>
+</body>
+</html>
